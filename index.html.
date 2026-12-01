@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 días contigo ♥</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:30px 16px;min-height:100vh;
+ background:radial-gradient(ellipse at top,#493064,#171020 65%,#0d0915);
+ color:white;text-align:center;font-family:Georgia,serif
+}
+h1{font-size:clamp(35px,9vw,55px);font-weight:normal;margin:35px 0 10px}
+h1 span{color:#d5b4fa}
+.subtitle{font-size:20px;color:#e0d2ed}
+.intro{font:14px system-ui;color:#c1b1d0;margin:20px auto 30px;max-width:380px}
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:600px;margin:auto}
+.door{
+ min-height:100px;border:1px solid #72518e;border-radius:13px;
+ background:linear-gradient(145deg,#332044,#21152f);
+ color:#ead9ff;font-family:Georgia,serif;font-size:25px;
+ box-shadow:0 7px 18px #08050e66
+}
+.door small{display:block;font:10px system-ui;color:#c4addd;margin-top:8px}
+footer{font:12px system-ui;color:#b5a5c8;margin:30px auto}
+</style>
+</head>
+<body>
+<h1>24 días contigo <span>♥</span></h1>
+<div class="subtitle">Para my princess</div>
+<p class="intro">Cada día guarda una pequeña sorpresa. Vuelve cada medianoche para descubrir la siguiente. ✨</p>
+<div class="calendar" id="calendar"></div>
+<footer>Hecho con cariño ♥</footer>
+<script>
+const calendar=document.getElementById("calendar");
+for(let i=1;i<=24;i++){
+ const door=document.createElement("button");
+ door.className="door";
+ door.disabled=true;
+ door.innerHTML=String(i).padStart(2,"0")+"<small>Próximamente ✧</small>";
+ calendar.appendChild(door);
+}
+</script>
+</body>
+</html>
